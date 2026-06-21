@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self'; media-src 'self' blob:; object-src 'none'; frame-ancestors 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🇬🇧 Viaggio in Inghilterra — Frasi Utili per Italiani</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html, body { height:100%; overflow:hidden; background:#060a14; font-family:'Inter',sans-serif; color:#e2e8f0; }
+    .deck { width:100%; height:100%; position:relative; }
+    .slide {
+      position:absolute; inset:0; opacity:0; pointer-events:none; transition:opacity .5s ease;
+      display:flex; flex-direction:column; justify-content:center; padding:4vh 6vw;
+      background-size:cover; background-position:center;
+    }
+    .slide.active { opacity:1; pointer-events:auto; z-index:1; }
+    .slide::before {
+      content:''; position:absolute; inset:0;
+      background:linear-gradient(90deg,rgba(6,10,20,.7) 0%,rgba(6,10,20,.4) 50%,rgba(6,10,20,.15) 100%);
+      z-index:0;
+    }
+    .content {
+      position:relative; z-index:1; max-width:58vw;
+      background:rgba(6,10,20,.7);
+      padding:2.2em 2.6em; border-radius:20px;
+      border:1px solid rgba(34,211,238,.3);
+      box-shadow:0 0 40px rgba(34,211,238,.15), 0 20px 60px rgba(0,0,0,.6);
+    }
+    .content.wide { max-width:74vw; }
+    .glow-question {
+      background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(168,85,247,.12));
+      border:1px solid rgba(34,211,238,.5);
+      box-shadow:0 0 25px rgba(34,211,238,.25), 0 0 60px rgba(168,85,247,.1);
+      border-radius:14px; padding:1.2em 1.6em; margin:.8em 0;
+    }
+    .glow-question .it { color:#fbbf24; font-weight:600; }
+    .glow-question .en { color:#22d3ee; font-weight:500; }
+    h1 {
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(2rem,4.5vw,3.8rem);
+      background:linear-gradient(135deg,#fb923c,#f472b6,#22d3ee);
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      margin-bottom:.3em; letter-spacing:1px;
+    }
+    h2 {
+      font-family:'Orbitron',sans-serif;
+      font-size:clamp(1.4rem,2.8vw,2.4rem);
+      color:#22d3ee; margin-bottom:.5em;
+      text-shadow:0 0 20px rgba(34,211,238,.4);
+    }
+    p.subtitle { font-size:clamp(1rem,1.8vw,1.4rem); color:#94a3b8; margin-bottom:1em; }
+    ul { list-style:none; margin:.6em 0; }
+    li {
+      font-size:clamp(.95rem,1.6vw,1.35rem); line-height:1.5;
+      margin-bottom:.6em; padding-left:1.6em; position:relative; color:#e2e8f0;
+    }
+    li::before { content:'●'; position:absolute; left:0; color:#34d399; font-size:.55em; top:.35em; }
+    .phrase-it { color:#fbbf24; font-weight:600; }
+    .phrase-en { color:#67e8f9; }
+    .tag {
+      display:inline-block; padding:.2em .6em; border-radius:6px;
+      background:rgba(34,211,238,.15); border:1px solid rgba(34,211,238,.3);
+      color:#22d3ee; font-size:.85em; margin-right:.4em;
+    }
+    .tag.purple { background:rgba(168,85,247,.15); border-color:rgba(168,85,247,.3); color:#a78bfa; }
+    .tag.green { background:rgba(52,211,153,.15); border-color:rgba(52,211,153,.3); color:#34d399; }
+    .instruction {
+      position:fixed; top:20px; left:20px; z-index:50;
+      max-width:28vw; padding:.7em 1em;
+      border-left:3px solid #a78bfa;
+      background:rgba(6,10,20,.82); border-radius:0 12px 12px 0;
+      font-size:clamp(.8rem,1.3vw,1.05rem); color:#c4b5fd; font-style:italic;
+      box-shadow:0 0 20px rgba(168,85,247,.15);
+    }
+    .nav {
+      position:fixed; bottom:20px; left:50%; transform:translateX(-50%); z-index:100;
+      display:flex; gap:12px; align-items:center;
+      background:rgba(6,10,20,.9); padding:12px 24px;
+      border-radius:30px; border:1px solid rgba(34,211,238,.5);
+      backdrop-filter:blur(12px);
+      box-shadow:0 0 30px rgba(34,211,238,.25), 0 8px 32px rgba(0,0,0,.7);
+    }
+    .nav button {
+      background:rgba(34,211,238,.2); border:1px solid rgba(34,211,238,.6);
+      color:#22d3ee; padding:10px 22px; border-radius:20px;
+      cursor:pointer; font-size:.95rem; transition:all .2s;
+      font-family:'JetBrains Mono',monospace; font-weight:500;
+      text-shadow:0 0 8px rgba(34,211,238,.4);
+    }
+    .nav button:hover { background:rgba(34,211,238,.35); box-shadow:0 0 20px rgba(34,211,238,.5); }
+    .nav button:disabled { opacity:.3; cursor:not-allowed; box-shadow:none; text-shadow:none; }
+    .counter { font-size:.9rem; color:#94a3b8; min-width:50px; text-align:center; font-family:'JetBrains Mono',monospace; }
+    .progress { position:fixed; top:0; left:0; height:3px; background:linear-gradient(90deg,#fb923c,#22d3ee,#a78bfa); width:0%; transition:width .3s; z-index:100; box-shadow:0 0 10px rgba(34,211,238,.5); }
+    .slide-num { position:fixed; top:20px; right:20px; z-index:50; font-family:'JetBrains Mono',monospace; color:#64748b; font-size:.85rem; }
+    .slide-bg { position:absolute; inset:0; background-size:cover; background-position:center; z-index:0; }
+  </style>
+</head>
+<body>
+  <div class="progress" id="progress"></div>
+  <div class="slide-num" id="slideNum">1 / 22</div>
+  <div class="deck" id="deck">
+
+    <!-- SLIDE 1: Title -->
+    <section class="slide active" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?w=1600&q=80')">
+      <div class="content" style="text-align:center;max-width:70vw;margin:0 auto;">
+        <h1 style="text-align:center;font-size:clamp(2.2rem,5vw,4.5rem)">🇬🇧 Viaggio in Inghilterra</h1>
+        <p class="subtitle" style="font-size:clamp(1.2rem,2.2vw,1.8rem);color:#22d3ee;margin-top:.5em;">Frasi Utili per un Ragazzo Italiano di 15 Anni</p>
+        <p style="color:#94a3b8;margin-top:1em;font-size:clamp(1rem,1.6vw,1.3rem);">✦ Aeroporto ✦ Spiaggia ✦ Famiglia ✦ Amici ✦ Negozi ✦ Ristorante ✦ Emergenze</p>
+      </div>
+    </section>
+
+    <!-- SLIDE 2: Lesson Goals -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1600&q=80')">
+      <div class="instruction">Read through all the goals. Tick the ones you can already do.</div>
+      <div class="content">
+        <h2>🎯 Obiettivi della Lezione</h2>
+        <ul>
+          <li><span class="phrase-it">Chiedere aiuto all'aeroporto</span> — Ask for help at the airport</li>
+          <li><span class="phrase-it">Presentarsi alla famiglia</span> — Introduce yourself to the host family</li>
+          <li><span class="phrase-it">Parlare con altri studenti</span> — Chat with students from other schools</li>
+          <li><span class="phrase-it">Fare acquisti</span> — Go shopping and ask for prices</li>
+          <li><span class="phrase-it">Ordinare al ristorante</span> — Order food at a restaurant</li>
+          <li><span class="phrase-it">Chiedere indicazioni</span> — Ask for directions</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 3: Aeroporto - Arrivo -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?w=1600&q=80')">
+      <div class="instruction">Role-play: You just landed at Heathrow. Practice with a partner.</div>
+      <div class="content">
+        <h2>✈️ All'Aeroporto — Arrivo</h2>
+        <div class="glow-question">
+          <p class="it">"Buongiorno, il mio nome è Marco. Ho un bagaglio smarrito."</p>
+          <p class="en">"Good morning, my name is Marco. I have a lost suitcase."</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Dov'è l'uscita per la raccolta bagagli?"</p>
+          <p class="en">"Where is the exit for baggage claim?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Il mio volo proveniva da Milano. Dovrei ricevere un'altra carta d'imbarco?"</p>
+          <p class="en">"My flight was from Milan. Should I get another boarding pass?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Formal</span> <span class="phrase-it">"Scusi, può aiutarmi?"</span> — "Excuse me, can you help me?"</li>
+          <li><span class="tag">Info</span> <span class="phrase-it">"A che ora arriva l'autobus per il centro?"</span> — "What time does the bus to the centre arrive?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 4: Aeroporto - Dogana e Taxi -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=1600&q=80')">
+      <div class="instruction">Match the Italian phrase to its English equivalent. Then say it out loud.</div>
+      <div class="content">
+        <h2>✈️ All'Aeroporto — Dogana e Taxi</h2>
+        <div class="glow-question">
+          <p class="it">"Non ho nulla da dichiarare."</p>
+          <p class="en">"I have nothing to declare."</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Quanto costa un taxi per il centro città?"</p>
+          <p class="en">"How much is a taxi to the city centre?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Può chiamarmi un taxi, per favore?"</p>
+          <p class="en">"Can you call me a taxi, please?"</p>
+        </div>
+        <ul>
+          <li><span class="tag green">Useful</span> <span class="phrase-it">"Dov'è la fermata dell'autobus?"</span> — "Where is the bus stop?"</li>
+          <li><span class="tag green">Money</span> <span class="phrase-it">"Accettate carte di credito?"</span> — "Do you accept credit cards?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 5: Famiglia Ospitante - Arrivo -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=1600&q=80')">
+      <div class="instruction">You arrive at your host family's house. Practice the introduction dialogue.</div>
+      <div class="content">
+        <h2>🏠 Famiglia Ospitante — Arrivo</h2>
+        <div class="glow-question">
+          <p class="it">"Buonasera! Sono Marco, il ragazzo italiano. Piacere di conoscervi!"</p>
+          <p class="en">"Good evening! I'm Marco, the Italian boy. Nice to meet you!"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Questa è la mia stanza? È molto bella, grazie!"</p>
+          <p class="en">"Is this my room? It's very nice, thank you!"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"A che ora si cena di solito?"</p>
+          <p class="en">"What time do you usually have dinner?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Polite</span> <span class="phrase-it">"Grazie per avermi ospitato!"</span> — "Thank you for hosting me!"</li>
+          <li><span class="tag">Info</span> <span class="phrase-it">"Dov'è il bagno?"</span> — "Where is the bathroom?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 6: Famiglia Ospitante - Cena -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1559034432-ee2972869ecd?w=1600&q=80')">
+      <div class="instruction">Dinner time! Practice complimenting the food and asking for things.</div>
+      <div class="content">
+        <h2>🍽️ Famiglia Ospitante — Cena</h2>
+        <div class="glow-question">
+          <p class="it">"Che profuma! È delizioso!"</p>
+          <p class="en">"It smells amazing! It's delicious!"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Mi passerebbe il sale, per favore?"</p>
+          <p class="en">"Could you pass me the salt, please?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Posso avere un po' d'acqua?"</p>
+          <p class="en">"Can I have some water?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Compliment</span> <span class="phrase-it">"Questa cena è fantastica! L'hai cucinata tu?"</span> — "This dinner is fantastic! Did you cook it?"</li>
+          <li><span class="tag">Polite</span> <span class="phrase-it">"Posso aiutarti a sparecchiare?"</span> — "Can I help you clear the table?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 7: Famiglia Ospitante - Giornata Tipo -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&q=80')">
+      <div class="instruction">Describe your typical day to your host family. Use the phrases below.</div>
+      <div class="content">
+        <h2>☀️ Famiglia — Una Giornata Tipo</h2>
+        <div class="glow-question">
+          <p class="it">"Di solito mi sveglio alle sette, ma oggi mi sono alzato più tardi."</p>
+          <p class="en">"I usually wake up at seven, but today I got up later."</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Dopo colazione, vado a scuola in autobus."</p>
+          <p class="en">"After breakfast, I go to school by bus."</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"La sera, faccio i compiti e poi guardo un po' di TV."</p>
+          <p class="en">"In the evening, I do my homework and then watch some TV."</p>
+        </div>
+        <ul>
+          <li><span class="tag">Time</span> <span class="phrase-it">"Che fai nel tempo libero?"</span> — "What do you do in your free time?"</li>
+          <li><span class="tag">Hobby</span> <span class="phrase-it">"Mi piace giocare a calcio e ascoltare musica."</span> — "I like playing football and listening to music."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 8: Spiaggia - Arrivo e Attrezzatura -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1600&q=80')">
+      <div class="instruction">You're at Brighton Beach! Ask about facilities and rent equipment.</div>
+      <div class="content">
+        <h2>🏖️ Alla Spiaggia — Arrivo</h2>
+        <div class="glow-question">
+          <p class="it">"C'è un posto dove posso noleggiare un ombrellone?"</p>
+          <p class="en">"Is there a place where I can rent a sun lounger?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Quanto costa noleggiare un surfboard per due ore?"</p>
+          <p class="en">"How much does it cost to rent a surfboard for two hours?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Dov'è il bagno pubblico più vicino?"</p>
+          <p class="en">"Where is the nearest public toilet?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Beach</span> <span class="phrase-it">"L'acqua è fredda?"</span> — "Is the water cold?"</li>
+          <li><span class="tag">Safety</span> <span class="phrase-it">"È sicuro nuotare qui?"</span> — "Is it safe to swim here?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 9: Spiaggia - Chiacchiere -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1473116763249-2faaef81ccda?w=1600&q=80')">
+      <div class="instruction">Chat with other Italian students at the beach. Keep the conversation going!</div>
+      <div class="content">
+        <h2>🏖️ Alla Spiaggia — Chiacchiere</h2>
+        <div class="glow-question">
+          <p class="it">"È la prima volta che vieni in Inghilterra?"</p>
+          <p class="en">"Is this your first time in England?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Che cosa pensi del tempo? Fa più caldo del solito!"</p>
+          <p class="en">"What do you think of the weather? It's warmer than usual!"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Hai mai provato il fish and chips? È buonissimo!"</p>
+          <p class="en">"Have you ever tried fish and chips? It's really good!"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Fun</span> <span class="phrase-it">"Facciamo un castello di sabbia?"</span> — "Shall we build a sandcastle?"</li>
+          <li><span class="tag">Photo</span> <span class="phrase-it">"Puoi fare una foto per favore?"</span> — "Can you take a photo please?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 10: Spiaggia - Emergenze -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1531722569936-7ad5a4c9d933?w=1600&q=80')">
+      <div class="instruction">What would you say in these situations? Act it out with a partner.</div>
+      <div class="content">
+        <h2>🏖️ Alla Spiaggia — Emergenze</h2>
+        <div class="glow-question">
+          <p class="it">"Ho perso il mio zaino! C'è un ufficio oggetti smarriti?"</p>
+          <p class="en">"I lost my backpack! Is there a lost and found office?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Mi fa male il sole, ho bisogno di una crema solare."</p>
+          <p class="en">"I'm sunburned, I need some aftersun lotion."</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Chiamate un'ambulanza! Il mio amico sta male!"</p>
+          <p class="en">"Call an ambulance! My friend is feeling sick!"</p>
+        </div>
+        <ul>
+          <li><span class="tag purple">Emergency</span> <span class="phrase-it">"Il numero di emergenza è il 999."</span> — "The emergency number is 999."</li>
+          <li><span class="tag purple">Help</span> <span class="phrase-it">"C'è una farmacia qui vicino?"</span> — "Is there a pharmacy nearby?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 11: Con Altri Studenti - Presentazioni -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80')">
+      <div class="instruction">International school event! Students from France, Spain, Germany and Italy are all introducing themselves.</div>
+      <div class="content">
+        <h2>🌍 Con Altri Studenti — Presentazioni</h2>
+        <div class="glow-question">
+          <p class="it">"Ciao! Sono Marco, vengo da Milano, in Italia. E tu?"</p>
+          <p class="en">"Hi! I'm Marco, I come from Milan, Italy. And you?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Di dove sei? Parli altre lingue oltre all'italiano?"</p>
+          <p class="en">"Where are you from? Do you speak other languages besides Italian?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Che cosa ti piace fare nel tempo libero?"</p>
+          <p class="en">"What do you like doing in your free time?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Connect</span> <span class="phrase-it">"Anche io amo la musica! Che tipo di musica ascolti?"</span> — "I love music too! What kind of music do you listen to?"</li>
+          <li><span class="tag">Language</span> <span class="phrase-it">"Il mio inglese non è perfetto, ma mi piace molto parlarlo."</span> — "My English isn't perfect, but I really enjoy speaking it."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 12: Con Altri Studenti - Attività Sociali -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1543269865-cbf427effbad?w=1600&q=80')">
+      <div class="instruction">Organizing activities with your new international friends. Make plans!</div>
+      <div class="content">
+        <h2>🎉 Con Altri Studenti — Social</h2>
+        <div class="glow-question">
+          <p class="it">"Che facciamo stasera? Andiamo a vedere un film?"</p>
+          <p class="en">"What are we doing tonight? Shall we go see a film?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Ti va di fare una passeggiata nel parco domani?"</p>
+          <p class="en">"Fancy a walk in the park tomorrow?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Conosci un bel posto per mangiare qui vicino?"</p>
+          <p class="en">"Do you know a nice place to eat nearby?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Suggest</span> <span class="phrase-it">"Perché non andiamo al centro commerciale?"</span> — "Why don't we go to the shopping centre?"</li>
+          <li><span class="tag">Agree</span> <span class="phrase-it">"Ottima idea! A che ora ci troviamo?"</span> — "Great idea! What time shall we meet?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 13: Negozi - Vestiti -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=1600&q=80')">
+      <div class="instruction">Shopping in Oxford Street! You want to buy a hoodie, trainers and a souvenir.</div>
+      <div class="content">
+        <h2>🛍️ Ai Negozi — Vestiti</h2>
+        <div class="glow-question">
+          <p class="it">"Posso provarmi questa felpa? Che taglia è?"</p>
+          <p class="en">"Can I try on this hoodie? What size is it?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Avete una taglia più grande / più piccola?"</p>
+          <p class="en">"Do you have a bigger / smaller size?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Quanto costa? C'è uno sconto?"</p>
+          <p class="en">"How much is it? Is there a discount?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Sizes</span> <span class="phrase-it">XS / S / M / L / XL / XXL</li>
+          <li><span class="tag">Shoes</span> <span class="phrase-it">"Che numero porti?"</span> — "What size shoe do you wear?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 14: Negozi - Souvenir e Regali -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1600&q=80')">
+      <div class="instruction">Buying gifts for your family back in Italy. Ask about VAT refund and wrapping.</div>
+      <div class="content">
+        <h2>🎁 Ai Negozi — Souvenir</h2>
+        <div class="glow-question">
+          <p class="it">"Sto cercando un regalo per mia sorella. Mi può aiutare?"</p>
+          <p class="en">"I'm looking for a gift for my sister. Can you help me?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Puoi impaccarlo come regalo, per favore?"</p>
+          <p class="en">"Can you gift-wrap it, please?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Posso pagare con Apple Pay?"</p>
+          <p class="en">"Can I pay with Apple Pay?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Receipt</span> <span class="phrase-it">"Mi serve lo sconto per il rimborso fiscale."</span> — "I need the receipt for the tax refund."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 15: Negozi - Alimentari -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1542838132-92c53300491e?w=1600&q=80')">
+      <div class="instruction">Your host family asks you to buy groceries. Find items and ask for prices.</div>
+      <div class="content">
+        <h2>🛒 Ai Negozi — Alimentari</h2>
+        <div class="glow-question">
+          <p class="it">"Scusi, dove posso trovare il latte fresco?"</p>
+          <p class="en">"Excuse me, where can I find fresh milk?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Quanto costa un chilo di mele?"</p>
+          <p class="en">"How much is a kilo of apples?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Avete pane senza glutine?"</p>
+          <p class="en">"Do you have gluten-free bread?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Vocab</span> <span class="phrase-it">uova / burro / formaggio / pasta / riso / carne / pesce</li>
+          <li><span class="tag">Checkout</span> <span class="phrase-it">"C'è una cassa automatica?"</span> — "Is there a self-checkout?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 16: Ristorante - Ordinare -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1600&q=80')">
+      <div class="instruction">Your school group goes to a traditional British restaurant. Order food and drinks.</div>
+      <div class="content">
+        <h2>🍽️ Al Ristorante — Ordinare</h2>
+        <div class="glow-question">
+          <p class="it">"Buonasera. Siamo un gruppo di otto persone. Abbiamo una prenotazione."</p>
+          <p class="en">"Good evening. We're a group of eight. We have a reservation."</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Ci porta il menù, per favore?"</p>
+          <p class="en">"Could you bring us the menu, please?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Cosa mi consiglia? Non ho mai provato il roast beef!"</p>
+          <p class="en">"What do you recommend? I've never tried roast beef!"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Order</span> <span class="phrase-it">"Per antipatto prendereò le patate fritte in padella."</span> — "For starter I'll have the jacket potato."</li>
+          <li><span class="tag">Main</span> <span class="phrase-it">"Come secondo, il fish and chips, per favore."</span> — "For main course, fish and chips please."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 17: Ristorante - Durante il Pasto -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=80')">
+      <div class="instruction">During dinner, interact with your British waiter and your group.</div>
+      <div class="content">
+        <h2>🍽️ Al Ristorante — Durante il Pasto</h2>
+        <div class="glow-question">
+          <p class="it">"Questo è delizioso! Posso avere la ricetta?"</p>
+          <p class="en">"This is delicious! Can I have the recipe?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Mi porta un'acqua naturale, per favore?"</p>
+          <p class="en">"Could you bring me a still water, please?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Il conto, per favore. Dividiamo in due?"</p>
+          <p class="en">"The bill, please. Shall we split it?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Dessert</span> <span class="phrase-it">"Avete il sticky toffee pudding? Ho sentito dire che è fantastico!"</span> — "Do you have sticky toffee pudding? I heard it's amazing!"</li>
+          <li><span class="tag">Tip</span> <span class="phrase-it">"Il servizio è incluso?"</span> — "Is service included?"</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 18: Chiedere Indicazioni -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1524661135-423995f22d0b?w=1600&q=80')">
+      <div class="instruction">You're lost in London! Ask for directions to famous landmarks.</div>
+      <div class="content">
+        <h2>🗺️ Chiedere Indicazioni</h2>
+        <div class="glow-question">
+          <p class="it">"Scusi, come si arriva al British Museum?"</p>
+          <p class="en">"Excuse me, how do I get to the British Museum?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"È lontando? Posso andare a piedi o devo prendere la metro?"</p>
+          <p class="en">"Is it far? Can I walk or should I take the tube?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Dov'è la stazione della metro più vicina?"</p>
+          <p class="en">"Where is the nearest tube station?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Directions</span> <span class="phrase-it">"Dritto a sinistra / destra / dritto"</span> — "Left / right / straight ahead"</li>
+          <li><span class="tag">Landmarks</span> <span class="phrase-it">"È dopo il semaforo, di fronte alla banca."</span> — "It's after the traffic lights, opposite the bank."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 19: Metro e Trasporti -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1534430480872-3498386e7856?w=1600&q=80')">
+      <div class="instruction">Navigating the London Underground. Buy a ticket and ask about lines.</div>
+      <div class="content">
+        <h2>🚇 Metro e Trasporti</h2>
+        <div class="glow-question">
+          <p class="it">"Quanto costa un biglietto per la zona 1-3?"</p>
+          <p class="en">"How much is a ticket for zones 1-3?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Che linea devo prendere per andare a Camden Town?"</p>
+          <p class="en">"Which line do I take to get to Camden Town?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Quante fermate sono? Quando è la prossima corsa?"</p>
+          <p class="en">"How many stops is it? When is the next train?"</p>
+        </div>
+        <ul>
+          <li><span class="tag">Oyster</span> <span class="phrase-it">"Posso usare la mia carta di credito contactless?"</span> — "Can I use my contactless credit card?"</li>
+          <li><span class="tag">Etiquette</span> <span class="phrase-it">"Stand on the right, let people off first."</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 20: Emergenze e Problemi -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=1600&q=80')">
+      <div class="instruction">Something goes wrong during your trip. Know how to explain the problem.</div>
+      <div class="content">
+        <h2>🚨 Emergenze e Problemi</h2>
+        <div class="glow-question">
+          <p class="it">"Ho perso il mio passaporto! Cosa devo fare?"</p>
+          <p class="en">"I lost my passport! What should I do?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Il mio telefono è stato rubato. Devo fare una denuncia?"</p>
+          <p class="en">"My phone was stolen. Should I file a police report?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Mi sono perso e non ricordo l'indirizzo della famiglia."</p>
+          <p class="en">"I'm lost and I can't remember the family's address."</p>
+        </div>
+        <ul>
+          <li><span class="tag purple">Emergency</span> <span class="phrase-it">"Chiamate il 999 per emergenze."</span> — "Call 999 for emergencies."</li>
+          <li><span class="tag purple">Embassy</span> <span class="phrase-it">"Devo contattare l'ambasciata italiana."</span> — "I need to contact the Italian embassy."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SLIDE 21: Wrap-up Review -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600&q=80')">
+      <div class="instruction">Quick-fire review! Say the English phrase before the timer runs out.</div>
+      <div class="content">
+        <h2>⚡ Wrap-up — Ripasso Veloce</h2>
+        <div class="glow-question">
+          <p class="it">"Dov'è la fermata dell'autobus?"</p>
+          <p class="en">"Where is the bus stop?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Posso pagare con la carta?"</p>
+          <p class="en">"Can I pay by card?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Mi scusi, dov'è il bagno?"</p>
+          <p class="en">"Excuse me, where is the toilet?"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Il conto, per favore!"</p>
+          <p class="en">"The bill, please!"</p>
+        </div>
+        <div class="glow-question">
+          <p class="it">"Grazie mille! Sei stato molto gentile."</p>
+          <p class="en">"Thanks a million! You've been very kind."</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SLIDE 22: Congratulations -->
+    <section class="slide" style="background-image:url('https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?w=1600&q=80')">
+      <div class="content" style="text-align:center;max-width:70vw;margin:0 auto;">
+        <h1 style="text-align:center;font-size:clamp(2.5rem,5vw,4.5rem)">🎉 Complimenti!</h1>
+        <p class="subtitle" style="font-size:clamp(1.3rem,2.5vw,2rem);color:#34d399;margin-top:.5em;">Ora sei pronto per il tuo viaggio in Inghilterra!</p>
+        <p style="color:#94a3b8;margin-top:1.5em;font-size:clamp(1rem,1.8vw,1.4rem);">Buon viaggio e divertiti molto! 🇬🇧🇮🇹</p>
+        <p style="color:#64748b;margin-top:2em;font-size:clamp(.9rem,1.4vw,1.1rem);">Made with ❤️ for Italian students abroad</p>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="nav">
+    <button id="prev">◀ Prev</button>
+    <span class="counter" id="counter">1 / 22</span>
+    <button id="next">Next ▶</button>
+  </div>
+
+  <script>
+    // ─── Web Audio: Swish Sound with Reverb ───
+    let audioCtx = null;
+    let reverbNode = null;
+
+    function ensureAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const rate = audioCtx.sampleRate;
+        const length = rate * 1.2;
+        const impulse = audioCtx.createBuffer(2, length, rate);
+        for (let ch = 0; ch < 2; ch++) {
+          const data = impulse.getChannelData(ch);
+          for (let i = 0; i < length; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 2.5);
+          }
+        }
+        reverbNode = audioCtx.createConvolver();
+        reverbNode.buffer = impulse;
+        const reverbGain = audioCtx.createGain();
+        reverbGain.gain.value = 0.4;
+        reverbNode.connect(reverbGain);
+        reverbGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playSwish(direction) {
+      ensureAudio();
+      const now = audioCtx.currentTime;
+      const bufferSize = Math.floor(audioCtx.sampleRate * 0.18);
+      const buffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        const env = Math.sin((i / bufferSize) * Math.PI);
+        data[i] = (Math.random() * 2 - 1) * env;
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buffer;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.Q.value = 8;
+      if (direction === 'forward') {
+        filter.frequency.setValueAtTime(800, now);
+        filter.frequency.exponentialRampToValueAtTime(4000, now + 0.15);
+      } else {
+        filter.frequency.setValueAtTime(4000, now);
+        filter.frequency.exponentialRampToValueAtTime(800, now + 0.15);
+      }
+      const gain = audioCtx.createGain();
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.12, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      const dryGain = audioCtx.createGain();
+      dryGain.gain.value = 0.6;
+      const wetGain = audioCtx.createGain();
+      wetGain.gain.value = 0.4;
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(dryGain);
+      gain.connect(wetGain);
+      dryGain.connect(audioCtx.destination);
+      wetGain.connect(reverbNode);
+      src.start(now);
+      src.stop(now + 0.2);
+      const osc = audioCtx.createOscillator();
+      osc.type = 'sine';
+      const oscGain = audioCtx.createGain();
+      if (direction === 'forward') {
+        osc.frequency.setValueAtTime(600, now);
+        osc.frequency.exponentialRampToValueAtTime(1200, now + 0.1);
+      } else {
+        osc.frequency.setValueAtTime(1200, now);
+        osc.frequency.exponentialRampToValueAtTime(600, now + 0.1);
+      }
+      oscGain.gain.setValueAtTime(0, now);
+      oscGain.gain.linearRampToValueAtTime(0.04, now + 0.02);
+      oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      osc.connect(oscGain);
+      oscGain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    }
+
+    // ─── Slide Navigation ───
+    const slides = document.querySelectorAll('.slide');
+    let current = 0;
+    const progress = document.getElementById('progress');
+    const counter = document.getElementById('counter');
+    const slideNum = document.getElementById('slideNum');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+
+    function update() {
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      progress.style.width = ((current + 1) / slides.length * 100) + '%';
+      counter.textContent = (current + 1) + ' / ' + slides.length;
+      slideNum.textContent = (current + 1) + ' / ' + slides.length;
+      prevBtn.disabled = current === 0;
+      nextBtn.disabled = current === slides.length - 1;
+    }
+
+    prevBtn.addEventListener('click', () => { if (current > 0) { current--; playSwish('back'); } update(); });
+    nextBtn.addEventListener('click', () => { if (current < slides.length - 1) { current++; playSwish('forward'); } update(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') { if (current < slides.length - 1) { current++; playSwish('forward'); } update(); }
+      if (e.key === 'ArrowLeft') { if (current > 0) { current--; playSwish('back'); } update(); }
+    });
+
+    update();
+  </script>
+</body>
+</html>
